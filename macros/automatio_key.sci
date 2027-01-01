@@ -10,10 +10,11 @@ function isSet = automatio_key(key)
         if key == "" then
             mdelete(place);
         else
-            mputl(key, place);
+            mputl("", place);
             if getos() <> "Windows" then
-                unix("chmod 600 """ + place + """");
+                host("chmod 600 '" + place + "'"); // only this user reads it
             end
+            mputl(key, place);
         end
     end
     isSet = automatio_internal_key() <> "";
