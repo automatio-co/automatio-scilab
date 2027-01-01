@@ -24,7 +24,7 @@ isSet = automatio_key(key)</synopsis>
     </refsection>
     <refsection>
         <title>Description</title>
-        <para>You make the key at https://automatio.ai under Settings. An account is free to start, with 1,000 credits and no card; paid plans start at $18 a month.</para>
+        <para>You make the key at https://automatio.ai under Integrations, API keys, and switch on agent runs for it. An account is free to start, with 1,000 credits and no card; paid plans start at $18 a month.</para>
         <para>The key is kept in the file automatio.key in the folder SCIHOME and is never printed. The variable AUTOMATIO_API_KEY of the system, when it is set, goes before the file.</para>
     </refsection>
     <refsection>

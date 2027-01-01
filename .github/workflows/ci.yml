@@ -5,7 +5,6 @@ jobs:
   scilab:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    continue-on-error: true
     strategy: { fail-fast: false, matrix: { scilab: ["2026.1.0", "2027.0.0"] } }
     steps:
       - uses: actions/checkout@v4

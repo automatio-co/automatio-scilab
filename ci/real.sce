@@ -13,6 +13,8 @@ assert_checktrue(automatio_key("wrong-key"));
 assert_checktrue(execstr("automatio_ask(""x"")", "errcatch") <> 0);
 mprintf("  with a wrong key: %s\n", lasterror());
 automatio_key("test-key");
+about = fileinfo(SCIHOME + "/automatio.key");
+assert_checkequal(modulo(about(2), 64), 0); // nobody else may read it
 
 question = "Which ODE solver suits a stiff chemical kinetics problem, and why?";
 answer = automatio_ask(question, ["ode: lsoda--  at t (=r1), mxstep (=i1) steps"; "needed before reaching tout"]);

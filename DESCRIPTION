@@ -18,7 +18,7 @@ WebSite: https://github.com/automatio-co/automatio-scilab
 
 License: MIT
 
-ScilabVersion: >= 2026.0
+ScilabVersion: >= 2026.1
 
 Depends:
 

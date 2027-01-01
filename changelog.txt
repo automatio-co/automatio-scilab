@@ -1,0 +1,2 @@
+1.0.0 (2027-01-01)
+  First version: automatio_ask, automatio_table and automatio_key.

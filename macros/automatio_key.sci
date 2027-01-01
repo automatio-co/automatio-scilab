@@ -12,7 +12,7 @@ function isSet = automatio_key(key)
         else
             mputl("", place);
             if getos() <> "Windows" then
-                host("chmod 600 '" + place + "'"); // only this user reads it
+                host("chmod 600 """ + place + """"); // only this user reads it
             end
             mputl(key, place);
         end
