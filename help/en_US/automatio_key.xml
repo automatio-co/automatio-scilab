@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0-subset Scilab" xml:id="automatio_key" xml:lang="en">
+    <refnamediv>
+        <refname>automatio_key</refname>
+        <refpurpose>keeps the API key for automatio.ai</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>isSet = automatio_key()
+isSet = automatio_key(key)</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Arguments</title>
+        <variablelist>
+            <varlistentry>
+                <term>key</term>
+                <listitem><para>a string: the API key. An empty string removes the key that was kept.</para></listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>isSet</term>
+                <listitem><para>a boolean: whether there is a key</para></listitem>
+            </varlistentry>
+        </variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <para>You make the key at https://automatio.ai under Settings. An account is free to start, with 1,000 credits and no card; paid plans start at $18 a month.</para>
+        <para>The key is kept in the file automatio.key in the folder SCIHOME and is never printed. The variable AUTOMATIO_API_KEY of the system, when it is set, goes before the file.</para>
+    </refsection>
+    <refsection>
+        <title>Examples</title>
+        <programlisting role="example"><![CDATA[
+automatio_key()
+]]></programlisting>
+    </refsection>
+    <refsection role="see also">
+        <title>See also</title>
+        <simplelist type="inline">
+            <member><link linkend="automatio_ask">automatio_ask</link></member>
+            <member><link linkend="automatio_table">automatio_table</link></member>
+        </simplelist>
+    </refsection>
+</refentry>

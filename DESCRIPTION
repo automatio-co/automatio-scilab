@@ -1,0 +1,30 @@
+Toolbox: automatio
+
+Title: Automatio
+
+Summary: Ask an AI agent that looks things up on the web, and get text or a table with the sources
+
+Version: 1.0.0
+
+Author: Automatio
+
+Maintainer: Automatio <support@automatio.ai>
+
+Category: Data Handling
+
+Entity: Automatio
+
+WebSite: https://github.com/automatio-co/automatio-scilab
+
+License: MIT
+
+ScilabVersion: >= 2026.0
+
+Depends:
+
+Date: 2027-01-01
+
+Description: automatio_ask answers a question with text and links,
+ automatio_table looks values up and returns them as a matrix of strings.
+ A large language model at automatio.ai writes the answers.
+ An API key is needed: free to start, 1,000 credits, no card.

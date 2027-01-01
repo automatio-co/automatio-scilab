@@ -1,0 +1,9 @@
+jar/
+loader.sce
+cleaner.sce
+unloader.sce
+macros/*.bin
+macros/lib
+macros/names
+out/
+sent.txt

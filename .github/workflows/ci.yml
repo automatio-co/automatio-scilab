@@ -1,0 +1,33 @@
+name: CI
+on: { push: { branches: [main], paths-ignore: ["**.md", "docs/**"] }, pull_request: {} }
+permissions: { contents: read }
+jobs:
+  scilab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    strategy: { fail-fast: false, matrix: { scilab: ["2026.1.0", "2027.0.0"] } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scilab ${{ matrix.scilab }}
+        run: |
+          curl -sfL "https://oos.eu-west-2.outscale.com/scilab-releases/${{ matrix.scilab }}/scilab-${{ matrix.scilab }}.bin.x86_64-linux-gnu.tar.xz" | tar xJ
+          sudo apt-get update -q > /dev/null; sudo apt-get install -yq xvfb libgl1-mesa-dri libglu1-mesa > /dev/null
+          ls -d scilab-*
+      - name: Ask from the console and from the window
+        run: |
+          mkdir -p out; touch sent.txt
+          nohup node ci/stand-in.mjs sent.txt > out/stand-in.log 2>&1 &
+          sleep 2
+          # Only the test talks to a stand-in.
+          sed -i "s#https://automatio.ai/api/v1#http://127.0.0.1:8099/api/v1#" macros/automatio_internal_run.sci
+          for mode in -nwni -nw; do
+            rm -f out/pass.txt
+            timeout 300 xvfb-run -a -s "-screen 0 1400x900x24" scilab-${{ matrix.scilab }}/bin/scilab $mode -nb -quit -f ci/real.sce < /dev/null 2>&1 | tee "out/console$mode.txt"
+            test -f out/pass.txt
+          done
+          head -c 3000 sent.txt
+          ! grep -n "test-key" out/console*.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "out-${{ matrix.scilab }}", path: out }

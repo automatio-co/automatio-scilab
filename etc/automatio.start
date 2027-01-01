@@ -1,0 +1,29 @@
+// Ask Automatio for Scilab. Copyright (C) 2027 Automatio. MIT, see license.txt.
+function automatiolib = startModule()
+    mprintf("Start Automatio\n");
+    if isdef("automatiolib") then
+        warning("The library of Automatio is already loaded");
+        return;
+    end
+    etc_tlbx  = get_absolute_file_path("automatio.start");
+    root_tlbx = fullpath(etc_tlbx + "..");
+
+    mprintf("\tLoad macros\n");
+    automatiolib = lib(pathconvert(root_tlbx + "/macros", %T));
+
+    if or(getscilabmode() == ["NW";"STD"]) then
+        mprintf("\tLoad help\n");
+        // Up to Scilab 2026 the help is a built file, later the page is read as it is.
+        jar = root_tlbx + "/jar/scilab_en_US_help.jar";
+        if isfile(jar) then
+            add_help_chapter("Automatio", root_tlbx + "/jar", %F);
+        else
+            add_help_chapter("Automatio", root_tlbx, %F);
+        end
+        mprintf("\tLoad demos\n");
+        add_demo("Automatio", root_tlbx + "/demos/automatio.dem.gateway.sce");
+    end
+endfunction
+
+automatiolib = startModule();
+clear startModule;

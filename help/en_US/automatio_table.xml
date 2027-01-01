@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0-subset Scilab" xml:id="automatio_table" xml:lang="en">
+    <refnamediv>
+        <refname>automatio_table</refname>
+        <refpurpose>looks values up on the web and returns them as a matrix</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>values = automatio_table(question, columns)
+[values, notes] = automatio_table(question, columns)
+[values, notes] = automatio_table(question, columns, seconds)</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Arguments</title>
+        <variablelist>
+            <varlistentry>
+                <term>question</term>
+                <listitem><para>a string or a matrix of strings: which values to look up</para></listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>columns</term>
+                <listitem><para>a matrix of strings: what each column holds, with the unit</para></listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>seconds</term>
+                <listitem><para>a number: how long to wait for the answer, 900 by default</para></listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>values</term>
+                <listitem><para>a matrix of strings with one column for each of columns. An empty string stands for a value that was not found.</para></listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>notes</term>
+                <listitem><para>a column of strings: the pages behind the values and the conditions they hold for</para></listitem>
+            </varlistentry>
+        </variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <para>Use strtod to turn a column into numbers.</para>
+        <para>A large language model at automatio.ai with a web search writes the answer. Only the text you pass is sent, never variables or files. It can be wrong: check the sources before you build on a value.</para>
+        <para>An API key is needed, see automatio_key. Each call uses credits of its owner. The function waits for the answer, from some seconds to a few minutes; Ctrl+C stops the waiting.</para>
+    </refsection>
+    <refsection>
+        <title>Examples</title>
+        <programlisting role="example"><![CDATA[
+if automatio_key() then
+    [values, notes] = automatio_table("Thermal conductivity of pure copper, aluminium, iron and titanium at 25 degrees Celsius", ["material", "W/(m K)"]);
+    mprintf("%s\n", notes);
+    k = strtod(values(:, 2));
+    disp([values(:, 1), string(k)]);
+end
+]]></programlisting>
+    </refsection>
+    <refsection role="see also">
+        <title>See also</title>
+        <simplelist type="inline">
+            <member><link linkend="automatio_ask">automatio_ask</link></member>
+            <member><link linkend="automatio_key">automatio_key</link></member>
+        </simplelist>
+    </refsection>
+</refentry>

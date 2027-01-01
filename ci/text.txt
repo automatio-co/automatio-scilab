@@ -1,0 +1,29 @@
+Use a stiff solver: in Scilab, `ode` with the `"stiff"` option (BDF method via ODEPACK's lsode), ideally with the Jacobian supplied. Your error means the solver ran out of its step budget, which is the classic symptom of stiffness handled without a stiff method.
+
+What your error message means
+- "mxstep steps needed before reaching tout" = the solver used its maximum number of internal steps (500 by default) before reaching the output time, and stopped with an error (help.scilab.org/odeoptions).
+- Fast reactions make the true solution need very small steps; a non-stiff method burns hundreds of steps and never progresses.
+- The default solver (`lsoda`) starts in non-stiff Adams mode and only switches to stiff BDF dynamically (help.scilab.org/ode). For clearly stiff kinetics, force it rather than wait for the switch.
+
+Why kinetics is stiff
+- Stiffness comes from rate constants differing by large factors: the standard Robertson kinetics test problem (3 ODEs, autocatalytic reaction, Robertson 1966) is documented as stiff exactly because of "the large difference among the reaction rate constants" (archimede.uniba.it/~testset/problems/rober.php).
+- Such systems have a very quick initial transient followed by a smooth phase where a large step would be fine — an explicit/Adams method cannot exploit the large step because it becomes unstable, so it crawls; an implicit BDF method damps the fast transient and takes large steps (same page).
+
+What to do in Scilab
+- Call: `y = ode("stiff", y0, t0, t, f)` — this uses lsode with the BDF method, "for stiff problems" (help.scilab.org/ode).
+- Better: `y = ode("stiff", y0, t0, t, f, J)` — the doc says for stiff problems "it is better to give the Jacobian"; by default the solver generates a full Jacobian internally (`jactype` 2), a user-supplied one is `jactype` 1 (help.scilab.org/odeoptions).
+- Check tolerances: defaults are `rtol=1.d-5`, `atol=1.d-7` for most solvers. Overly tight values inflate the work; `atol` should be scaled to your smallest meaningful concentration, not tiny by default.
+- If it still fails in `"stiff"` mode, raise the step budget via `%ODEOPTIONS = [1,0,0,%inf,0,2,5000,12,5,0,-1,-1]` — element 7 is `mxstep` (max internal steps, "adams" or "stiff" only; default 500; max stiff order is 5, element 9). Clear `%ODEOPTIONS` afterwards to return to defaults.
+- Keep `"rk"`, `"rkf"`, `"fix"` (explicit Runge-Kutta) for non-stiff use only; the doc itself restricts `"rkf"`/`"fix"` to non-stiff and mildly stiff problems.
+- For implicit or algebraic (DAE) forms of kinetics models, `dae` is the matching Scilab solver (see also on the ode page).
+
+Not found / not confirmed
+- The exact warning text you pasted appears nowhere on the official help.scilab.org pages I read; I found it only in third-party forum posts (with `i1 = 500`, matching the documented default). The meaning above follows from the documented role of `mxstep`.
+- I did not run Scilab, so I cannot confirm your specific model or that `"stiff"` alone fixes it; if it persists, the tolerances/`%ODEOPTIONS` route above is the documented next step.
+- I found no official Scilab page stating a numerical stiffness ratio for kinetics; the Robertson page describes stiffness qualitatively (large differences among rate constants), without giving the constants on that page.
+
+Sources
+- https://help.scilab.org/ode — solver choices ("stiff" = BDF, default lsoda auto-switching, Jacobian advice, default rtol/atol)
+- https://help.scilab.org/odeoptions — %ODEOPTIONS vector, mxstep default 500, jactype values, max stiff order 5
+- https://archimede.uniba.it/~testset/problems/rober.php — Robertson chemical-kinetics stiff benchmark and the reason for stiffness
+- https://www.developpez.net/forums/d1954579/environnements-developpement/autres-edi/scilab/methode-d-euler-equation-differentielle-2e-ordre/ — third-party page showing your exact warning with i1 = 500

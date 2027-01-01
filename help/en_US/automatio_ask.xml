@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0-subset Scilab" xml:id="automatio_ask" xml:lang="en">
+    <refnamediv>
+        <refname>automatio_ask</refname>
+        <refpurpose>asks a question that is looked up on the web</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>answer = automatio_ask(question)
+answer = automatio_ask(question, about)
+answer = automatio_ask(question, about, seconds)</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Arguments</title>
+        <variablelist>
+            <varlistentry>
+                <term>question</term>
+                <listitem><para>a string or a matrix of strings: what you want to know</para></listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>about</term>
+                <listitem><para>a string or a matrix of strings: a text the question is about, for example an error message. Up to 20000 characters together with the question.</para></listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>seconds</term>
+                <listitem><para>a number: how long to wait for the answer, 900 by default</para></listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>answer</term>
+                <listitem><para>a column of strings: the lines of the answer, with the addresses of the pages it comes from</para></listitem>
+            </varlistentry>
+        </variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <para>A large language model at automatio.ai with a web search writes the answer. Only the text you pass is sent, never variables or files. It can be wrong: check the sources before you build on a value.</para>
+        <para>An API key is needed, see automatio_key. Each call uses credits of its owner. The function waits for the answer, from some seconds to a few minutes; Ctrl+C stops the waiting.</para>
+    </refsection>
+    <refsection>
+        <title>Examples</title>
+        <programlisting role="example"><![CDATA[
+if automatio_key() then
+    answer = automatio_ask("Which ODE solver suits a stiff chemical kinetics problem, and why?");
+    mprintf("%s\n", answer);
+end
+]]></programlisting>
+    </refsection>
+    <refsection role="see also">
+        <title>See also</title>
+        <simplelist type="inline">
+            <member><link linkend="automatio_table">automatio_table</link></member>
+            <member><link linkend="automatio_key">automatio_key</link></member>
+        </simplelist>
+    </refsection>
+</refentry>

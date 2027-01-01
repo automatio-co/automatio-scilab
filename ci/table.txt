@@ -1,0 +1,12 @@
+All four values are confirmed on WebElements element pages, whose data notes state "Values are given at 25 °C" in W·m⁻¹·K⁻¹.
+
+**Notes**
+
+- Page behind the values: WebElements element pages — https://www.webelements.com/copper/physics.html (400 W m⁻¹ K⁻¹), https://www.webelements.com/aluminium/physics.html (235), https://www.webelements.com/iron/physics.html (80), https://www.webelements.com/titanium/physics.html (21.9). The temperature condition is stated on WebElements' thermal-conductivity data page (https://www.webelements.com/periodicity/thermal_conduct/): "Values are given at 25°C", unit W m⁻¹ K⁻¹.
+- Conditions they hold for: pure elements (solid metal), thermal conductivity at 25 °C. WebElements cites Kaye & Laby (15th ed., 1993), CRC Handbook (79th ed., 1998), Lange's Handbook (14th ed., 1992) and Macmillan's Chemical and Physical Data (1992).
+- Cross-check: Wikipedia's "Thermal conductivities of the elements (data page)" has a column explicitly marked "Values refer to 25°C" agreeing with these (copper 400, aluminium 235, iron 80, titanium 22 — titanium rounded up there). The same page's more precise CRC "usable values" (copper 401, aluminium 237, iron 80.4, titanium 21.9) are marked as referring to 27 °C / 300 K, so they were not used for the 25 °C condition.
+- Could not find or confirm: no 25 °C row on Engineering ToolBox (its pure-metal table lists −73, 0, 127 °C … points only); MatWeb's pure-copper datasheet (read via a public PDF mirror) gives 398 W/m-K at 27 °C and 401 W/m-K at 0 °C but no 25 °C value; the Engineers Edge table was blocked by a bot check. No public page was found giving 25 °C values to more decimal places than WebElements.
+
+```json
+[["copper","400"],["aluminium","235"],["iron","80"],["titanium","21.9"]]
+```
