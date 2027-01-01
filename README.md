@@ -28,7 +28,7 @@ All four values are confirmed on WebElements element pages, whose data notes sta
 Needs Scilab 2026.1 or later.
 
 1. Take the source archive from the [releases](https://github.com/automatio-co/automatio-scilab/releases) and unpack it.
-2. In Scilab: `exec("automatio-1.0.0/builder.sce"); exec("automatio-1.0.0/loader.sce");`
+2. In Scilab: `exec("automatio/builder.sce"); exec("automatio/loader.sce");`
 3. Make an API key at [automatio.ai](https://automatio.ai) under Integrations, API keys, switch on agent runs for it, and keep it in Scilab once: `automatio_key("your key");`
 
 An account is free to start, with 1,000 credits and no card; paid plans start at $18 a month. Each call uses credits.
