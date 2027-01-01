@@ -21,7 +21,7 @@ jobs:
           sleep 2
           # Only the test talks to a stand-in.
           sed -i "s#https://automatio.ai/api/v1#http://127.0.0.1:8099/api/v1#" macros/automatio_internal_run.sci
-          for mode in -nwni -nw; do
+          for mode in -nw -nwni; do
             rm -f out/pass.txt
             timeout 300 xvfb-run -a -s "-screen 0 1400x900x24" scilab-${{ matrix.scilab }}/bin/scilab $mode -nb -quit -f ci/real.sce < /dev/null 2>&1 | tee "out/console$mode.txt"
             test -f out/pass.txt

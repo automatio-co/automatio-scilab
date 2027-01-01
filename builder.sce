@@ -8,7 +8,9 @@ function main_builder()
     toolbox_dir   = get_absolute_file_path("builder.sce");
 
     tbx_builder_macros(toolbox_dir);
-    tbx_builder_help(toolbox_dir);
+    if or(getscilabmode() == ["NW";"STD"]) then // Scilab 2026 builds help only in these modes
+        tbx_builder_help(toolbox_dir);
+    end
     tbx_build_loader(toolbox_dir);
     tbx_build_cleaner(toolbox_dir);
 endfunction
